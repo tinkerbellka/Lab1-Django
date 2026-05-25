@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load book_extras %}
+
+{% block title %}Книги{% endblock %}
+
+{% block content %}
+<h2>Книги</h2>
+
+{% if books %}
+    {% for book in books %}
+        <article class="book">
+            <h3>{{ book.title }}</h3>
+            <p>Автор: {{ book.author|default:"—" }}</p>
+            <p>Год: {{ book.year|year_text }} · Цена: {{ book.price|price_rub }}</p>
+            <p>{{ book.is_available|stock_label|title }}</p>
+            {% if book.description %}
+                <p>{{ book.description }}</p>
+            {% endif %}
+        </article>
+    {% endfor %}
+{% else %}
+    <p>Книг пока нет. Добавьте в <a href="{% url 'admin:books_book_add' %}">админке</a>.</p>
+{% endif %}
+
+<p class="note">Админка: <a href="{% url 'admin:index' %}">/admin/</a></p>
+{% endblock %}

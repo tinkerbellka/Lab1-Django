@@ -1,0 +1,23 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+header, footer {
+    background: #f0f0f0;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.book {
+    border: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.note {
+    font-size: 0.9rem;
+    color: #666;
+}
